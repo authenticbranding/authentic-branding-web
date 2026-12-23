@@ -54,9 +54,9 @@
   }
 
   /* 2. Comparisons: start with the after, drag to see the before. The page scroll never moves them */
-  const cats = $$('[data-cat]').map(el => ({ el, views: $$('[data-view]', el), names: $$('[data-to]', el) }));
-  const show = (c, i) => { c.names.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); c.views.forEach((v, k) => { v.classList.toggle('is-on', k === i); if (k === i && v.reset) v.reset(); }); };
-  cats.forEach(c => c.names.forEach((b, i) => b.addEventListener('click', () => show(c, i))));
+  const cats = $$('[data-cat]').map(el => ({ el, i: 0, views: $$('[data-view]', el), names: $$('[data-to]', el), cnt: $('.cnt', el) }));
+  const show = (c, i) => { const n = c.views.length; i = (i + n) % n; if (i === c.i) return; c.el.style.setProperty('--dir', i > c.i ? 1 : -1); c.el.classList.add('used'); c.i = i; c.cnt.textContent = `${i + 1}/${n}`; c.names.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); c.views.forEach((v, k) => { v.classList.toggle('is-on', k === i); if (k === i && v.reset) v.reset(); }); };
+  cats.forEach(c => { c.names.forEach((b, i) => b.addEventListener('click', () => show(c, i))); $$('[data-n]', c.el).forEach(b => b.addEventListener('click', () => show(c, c.i + +b.dataset.n))); });
   $$('[data-cmp]').forEach(el => {
     const input = $('input', el); let cur = 0, to = 0, raf = 0, speed = .3, used = false;
     const set = v => { cur = v; el.style.setProperty('--x', v.toFixed(2)); el.classList.toggle('some', v > 12); el.classList.toggle('full', v > 88); };
