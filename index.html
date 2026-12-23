@@ -28,7 +28,7 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
 .bar .end { margin-left: auto; display: flex; align-items: center; gap: 16px; }
 .bar a { color: var(--c-bar-ink); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: var(--c-amber); text-underline-offset: 0.3em; }
 :focus-visible { outline: 2px solid var(--c-amber); outline-offset: 2px; }
-.stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: 20px 20px 30px; overflow: hidden; position: relative; }
+.stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: 0; overflow: hidden; position: relative; }
 .note { position: absolute; left: 20px; bottom: 8px; color: var(--c-muted); font-size: 12px; margin: 0; }
 .desk { width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; background: var(--c-frame); box-shadow: 0 24px 60px -30px color-mix(in oklab, var(--c-charcoal) 60%, transparent); }
 .desk .chrome { flex: none; height: 34px; display: flex; align-items: center; gap: 12px; padding: 0 14px; color: var(--c-bar-muted); font-size: 12px; }
@@ -39,7 +39,7 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
 .mob .vp { width: 390px; height: 100%; border-radius: 40px; overflow: hidden; position: relative; background: var(--c-bg); transform-origin: 0 0; }
 .mob iframe { width: 390px; height: 100%; border: 0; display: block; }
 [hidden] { display: none !important; }
-@media (max-width: 900px) { .bar .title, .bar .open { display: none; } .bar { gap: 10px; padding: 0 12px; } .stage { padding: 0; } .desk, .mob { border-radius: 0; padding: 0; width: 100%; height: 100%; } .mob .vp { width: 100%; border-radius: 0; } .mob iframe { width: 100%; } .note { display: none; } }
+@media (max-width: 900px) { .bar { gap: 10px; padding: 0 12px; } .stage { padding: 0; } .desk, .mob { border-radius: 0; padding: 0; width: 100%; height: 100%; } .mob .vp { width: 100%; border-radius: 0; } .mob iframe { width: 100%; } .note { display: none; } }
 @media (max-width: 560px) { .bar img { display: none; } .seg button { padding: 0 10px; } .vsel { max-width: 104px; padding: 0 4px; } .cnt .lbl { display: none; } .cnt::before { content: 'Ver'; } }
 /* review comments: a floating panel under the bar, stored in Supabase (table ab_feedback) */
 .cbt, .cnt { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px 0 10px; border: 0; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color var(--dur) var(--ease), transform 160ms var(--ease); }
@@ -94,10 +94,12 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
 .kind { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .kind input { position: absolute; opacity: 0; } .kind span { display: grid; place-items: center; min-height: 42px; background: #EEE7DA; font-weight: 600; font-size: 13px; cursor: pointer; } .kind input:checked + span { background: var(--c-amber); } .kind input[value=like]:checked + span { background: #D5DB89; } .kind input:focus-visible + span { outline: 2px solid var(--c-charcoal); }
 .fil { display: flex; gap: 4px; margin: 10px 0 4px; } .fil button { border: 0; background: #EEE7DA; font: inherit; font-size: 12.5px; font-weight: 600; min-height: 34px; padding: 0 12px; cursor: pointer; color: var(--c-ink); } .fil button[aria-pressed="true"] { background: var(--c-charcoal); color: var(--c-bar-ink); }
 .cl li.ch { display: block; padding: 18px 6px 2px; font-weight: 700; font-size: 15px; } .cl li.ch0 { display: block; color: var(--c-muted); padding: 16px 6px; } .cl li.like > i { background: #D5DB89; } .cl em { font-style: normal; font-size: 11.5px; font-weight: 700; background: #D5DB89; padding: 2px 7px; margin-left: 8px; } .cl .cpg { font-size: 13.5px; } .cl .cm { margin-top: 6px; }
-@media (max-width: 1560px) { .bar .open { display: none; } }
-@media (max-width: 1380px) { .seg--v span { display: none; } }
-@media (max-width: 1010px) { .bar img { display: none; } .bar { gap: 10px; } }
-@media (max-width: 380px) { .vsel { width: 92px; } .cbt, .cnt { padding: 0 8px !important; } }
+.bar .open { gap: 8px; background: var(--c-bar-2); min-height: 38px; padding: 0 14px; text-decoration: none; }
+@media (max-width: 1600px) { .seg--v span { display: none; } }
+@media (max-width: 1120px) { .bar img, .bar .open span { display: none; } .bar { gap: 10px; } }
+@media (max-width: 760px) { .seg[aria-label="Pantalla"] { display: none; } }
+@media (max-width: 560px) { .bar .open { padding: 0 10px; } .bar .open span { display: none; } .vsel { width: 88px; } .seg button { padding: 0 8px; } .cbt, .cnt { padding: 0 8px !important; } }
+@media (max-width: 380px) { .bar { gap: 4px; padding: 0 6px; } .bar .end { gap: 4px; } .vsel { width: 78px; } .cbt, .cnt, .bar .open { padding: 0 7px !important; } }
 @media (max-width: 900px) { .seg--v { display: none; } .vsel { display: block; } }
 .bar a.open { white-space: nowrap; }
 @media (max-width: 900px) { .panel { left: 8px; right: 8px; width: auto; } .cnt { padding: 0 10px; } }
@@ -118,12 +120,12 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
     <button type="button" data-d="desk" aria-pressed="true">Escritorio</button>
     <button type="button" data-d="mob" aria-pressed="false">Celular</button>
   </div>
-  <div class="end"><a class="open" id="open" href="web/v1/es/index.html" target="_blank" rel="noopener">Abrir la web</a>
+  <div class="end"><a class="open" id="open" href="web/v1/es/index.html" target="_blank" rel="noopener" aria-label="Ver en pantalla completa, en una ventana nueva"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5"/></svg><span>Pantalla completa</span></a>
     <button class="cbt" id="cbt" type="button" aria-pressed="false"><b aria-hidden="true">+</b><span class="lbl">Comentar</span></button>
     <button class="cnt" id="cfab" type="button" aria-expanded="false" aria-controls="panel"><span class="lbl">Comentarios</span> <span id="ccount"></span></button></div>
 </header>
 <main class="stage">
-  <div class="desk" id="desk"><div class="chrome" aria-hidden="true"><b id="url">authenticbranding</b></div><div class="vp" id="dvp"><iframe id="fd" title="Sitio web de Authentic Branding, escritorio"></iframe></div></div>
+  <div class="desk" id="desk"><div class="vp" id="dvp"><iframe id="fd" title="Sitio web de Authentic Branding, escritorio"></iframe></div></div>
   <div class="mob" id="mob" hidden><div class="vp"><iframe id="fm" title="Sitio web de Authentic Branding, celular"></iframe></div></div>
   
 </main>
@@ -161,8 +163,8 @@ let shown = { fd: '', fm: '' };                       // what each frame shows, 
 function bar() {
   for (const [k, x] of [['v', v], ['l', l], ['d', d]]) document.querySelectorAll(`[data-${k}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset[k] === x));
   document.getElementById('vsel').value = v;
-  document.getElementById('open').href = href();
-  document.getElementById('url').textContent = `Versión ${v[1]}, ${NAMES[v]} · ${SECS[here] || ''}`;
+  document.getElementById('open').href = href() + (here !== 'inicio' ? '#ver=' + here : '');
+  document.title = `Versión ${v[1]}, ${NAMES[v]} · ${SECS[here] || ''}`;
   history.replaceState(null, '', `?v=${v[1]}&l=${l}&d=${d}`);
 }
 function load() {
@@ -175,7 +177,7 @@ function load() {
 }
 let ready = false;
 function fit() {
-  const vp = document.getElementById('dvp'), w = vp.clientWidth, h = vp.clientHeight, s = Math.min(1, w / 1440);
+  const vp = document.getElementById('dvp'), w = vp.clientWidth, h = vp.clientHeight, s = Math.min(1, w / 1440, h / 760);       /* never lower than a real screen */
   if (!w) return;
   fd.style.transform = `scale(${s})`; fd.style.width = (w / s) + 'px'; fd.style.height = (h / s) + 'px';
 }

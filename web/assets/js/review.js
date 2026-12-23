@@ -2,7 +2,11 @@
    Every section carries data-sec. A comment keeps its route "<version>-<language>:<section>", for example "v3-es:servicios",
    and its height as a share of that section, so pins stay with their section if the page above changes. */
 (() => {
-  if (window.parent === window) return;
+  if (window.parent === window) {                       /* full window, opened from the review: start at the same section */
+    const n = (location.hash.match(/^#ver=([a-z-]+)$/) || [])[1], s = n && document.querySelector(`[data-sec="${n}"]`);
+    if (s) { const go = () => scrollTo({ top: s.getBoundingClientRect().top + scrollY, behavior: 'instant' }); go(); addEventListener('load', go); history.replaceState(null, '', location.pathname); }
+    return;
+  }
   const D = document, key = D.body.dataset.v + '-' + D.documentElement.lang, secs = [...D.querySelectorAll('[data-sec]')];
   const devNow = () => innerWidth < 820 ? 'mob' : 'desk', post = m => parent.postMessage(m, '*'), of = r => (r || '').split(':');
   let comments = [], focus = '', temp = null, names = {}, cur = '';
