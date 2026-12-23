@@ -90,9 +90,15 @@
   addEventListener('resize', () => goTo(k, 'instant'));
   $$('[data-svc]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const far = !sv.contains(a); goTo(+a.dataset.svc, far ? 'instant' : ''); if (far) { const s = slides[+a.dataset.svc].querySelector('[data-exs]'); if (s) s.first(); sv.scrollIntoView(); } }));
   $$('[data-exs]').forEach(x => {
-    const it = $$('[data-ex]', x), nm = $('.ex__b p b', x), kd = $('.ex__b p span', x), c = $('.cnt', x), bs = $$('[data-e]', x); let i = 0;
-    const set = j => { i = (j + it.length) % it.length; it.forEach((e, q) => { e.classList.toggle('is-on', q === i); }); nm.textContent = it[i].dataset.name; kd.textContent = it[i].dataset.kind; c.textContent = `${i + 1}/${it.length}`; };
+    const it = $$('[data-ex]', x), nm = $('.ex__b p b', x), kd = $('.ex__b p span', x), c = $('.cnt', x), bs = $$('[data-e]', x), z = $('[data-z]', x); let i = 0;
+    const set = j => { i = (j + it.length) % it.length; it.forEach((e, q) => { e.classList.toggle('is-on', q === i); }); nm.textContent = it[i].dataset.name; kd.textContent = it[i].dataset.kind; c.textContent = `${i + 1}/${it.length}`; z.hidden = !$('.ex__o', it[i]); };
+    z.addEventListener('click', () => $('.ex__o', it[i]).click());
     x.first = () => set(0); bs.forEach(b => b.addEventListener('click', () => set(i + +b.dataset.e))); if (it.length < 2) $('.arr', x).hidden = true;
+  });
+  /* the video of the examples plays by itself, without sound, only while it is on screen */
+  if (live && 'IntersectionObserver' in window) $$('.ex__r video').forEach(v => {
+    const o = v.closest('.ex__o'); v.addEventListener('playing', () => o.classList.add('plays')); v.addEventListener('pause', () => o.classList.remove('plays'));
+    new IntersectionObserver(x => { if (x[x.length - 1].isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: .5 }).observe(v);
   });
   const box = $('.zm'), room = $('.zm__s');
   $$('.ex__o').forEach(b => b.addEventListener('click', () => {
@@ -102,7 +108,7 @@
   }));
   box.addEventListener('close', () => { room.replaceChildren(); D.documentElement.classList.remove('is-locked'); });
   box.addEventListener('click', e => { if (e.target.closest('[data-x]') || e.target === room) box.close(); });
-  mark(0);
+  mark(0); $$('[data-exs]').forEach(x => x.first());
 
   /* 4. Philosophy: words, then the fingerprint, follow the scroll */
   const ph = $('.ph'), q = $('.ph__q'), w = $$('.ph__q span:not(.ph__1)'), lines = $$('.ph__f path');
