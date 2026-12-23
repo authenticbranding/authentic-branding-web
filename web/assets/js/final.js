@@ -96,9 +96,14 @@
     x.first = () => set(0); bs.forEach(b => b.addEventListener('click', () => set(i + +b.dataset.e))); if (it.length < 2) $('.arr', x).hidden = true;
   });
   /* the video of the examples plays by itself, without sound, only while it is on screen */
-  if (live && 'IntersectionObserver' in window) $$('.ex__r video').forEach(v => {
+  if (live && 'IntersectionObserver' in window) $$('.dv video').forEach(v => {
     const o = v.closest('.ex__o'); v.addEventListener('playing', () => o.classList.add('plays')); v.addEventListener('pause', () => o.classList.remove('plays'));
     new IntersectionObserver(x => { if (x[x.length - 1].isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: .5 }).observe(v);
+  });
+  /* the devices lean a few pixels towards the mouse, the ones in front more than the ones behind */
+  if (live && matchMedia('(hover:hover) and (pointer:fine)').matches) $$('.ex__s').forEach(x => {
+    x.addEventListener('pointermove', e => { const r = x.getBoundingClientRect(); x.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(2)); x.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(2)); });
+    x.addEventListener('pointerleave', () => { x.style.removeProperty('--px'); x.style.removeProperty('--py'); });
   });
   const box = $('.zm'), room = $('.zm__s');
   $$('.ex__o').forEach(b => b.addEventListener('click', () => {

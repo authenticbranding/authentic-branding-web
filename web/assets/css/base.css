@@ -1,4 +1,4 @@
-/* Shared by the seven versions: colors, type, menu, buttons, before and after, footer.
+/* Base of the site: colors, type, menu, buttons, before and after, footer.
    Tone: every section reads --bg --fg --mut --acc --soft. --d / --l choose the light or dark logo. */
 :root{--char:#2E2E2E;--ivory:#F9F6EF;--pist:#D5DB89;--coral:#FF6B5B;--pad:clamp(20px,4.4vw,72px);--sec:clamp(88px,12vw,184px);--ease:cubic-bezier(.22,.8,.24,1);--io:cubic-bezier(.65,.05,.2,1)}
 .dark,.is-dark{--bg:#2E2E2E;--fg:#F9F6EF;--mut:#CFCBC1;--acc:#D5DB89;--soft:#3B3B3A;--btn:#D5DB89;--btnf:#2E2E2E;--btnh:#F9F6EF;--d:block;--l:none}

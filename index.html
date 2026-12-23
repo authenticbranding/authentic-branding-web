@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Authentic Branding: 7 versiones del sitio web</title>
+<title>Authentic Branding: sitio web</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="web/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="web/assets/fonts/fonts.css">
@@ -40,7 +40,7 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
 .mob iframe { width: 390px; height: 100%; border: 0; display: block; }
 [hidden] { display: none !important; }
 @media (max-width: 900px) { .bar { gap: 10px; padding: 0 12px; } .stage { padding: 0; } .desk, .mob { border-radius: 0; padding: 0; width: 100%; height: 100%; } .mob .vp { width: 100%; border-radius: 0; } .mob iframe { width: 100%; } .note { display: none; } }
-@media (max-width: 560px) { .bar img { display: none; } .seg button { padding: 0 10px; } .vsel { max-width: 104px; padding: 0 4px; } .cnt .lbl { display: none; } .cnt::before { content: 'Ver'; } }
+@media (max-width: 560px) { .bar img { display: none; } .seg button { padding: 0 10px; } .cnt .lbl { display: none; } .cnt::before { content: 'Ver'; } }
 /* review comments: a floating panel under the bar, stored in Supabase (table ab_feedback) */
 .cbt, .cnt { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px 0 10px; border: 0; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color var(--dur) var(--ease), transform 160ms var(--ease); }
 .cbt { background: var(--c-amber); color: var(--c-charcoal); }
@@ -89,29 +89,25 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
 .ccancel { border: 0; background: none; font: inherit; font-size: 12.5px; color: var(--c-muted); cursor: pointer; }
 .csend { border: 0; background: var(--c-charcoal); color: var(--c-bar-ink); font: inherit; font-weight: 600; padding: 10px 16px; cursor: pointer; }
 .csend:disabled { opacity: .6; }
-.seg--v button { display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; } .seg--v b { font-weight: 700; }
-.vsel { display: none; min-height: 38px; border: 0; background: var(--c-bar-2); color: var(--c-bar-ink); font: inherit; font-weight: 600; padding: 0 8px; }
 .kind { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .kind input { position: absolute; opacity: 0; } .kind span { display: grid; place-items: center; min-height: 42px; background: #EEE7DA; font-weight: 600; font-size: 13px; cursor: pointer; } .kind input:checked + span { background: var(--c-amber); } .kind input[value=like]:checked + span { background: #D5DB89; } .kind input:focus-visible + span { outline: 2px solid var(--c-charcoal); }
 .fil { display: flex; gap: 4px; margin: 10px 0 4px; } .fil button { border: 0; background: #EEE7DA; font: inherit; font-size: 12.5px; font-weight: 600; min-height: 34px; padding: 0 12px; cursor: pointer; color: var(--c-ink); } .fil button[aria-pressed="true"] { background: var(--c-charcoal); color: var(--c-bar-ink); }
 .cl li.ch { display: block; padding: 18px 6px 2px; font-weight: 700; font-size: 15px; } .cl li.ch0 { display: block; color: var(--c-muted); padding: 16px 6px; } .cl li.like > i { background: #D5DB89; } .cl em { font-style: normal; font-size: 11.5px; font-weight: 700; background: #D5DB89; padding: 2px 7px; margin-left: 8px; } .cl .cpg { font-size: 13.5px; } .cl .cm { margin-top: 6px; }
 .bar .open { gap: 8px; background: var(--c-bar-2); min-height: 38px; padding: 0 14px; text-decoration: none; }
-@media (max-width: 1600px) { .seg--v span { display: none; } }
+@media (max-width: 1600px) { }
 @media (max-width: 1120px) { .bar img, .bar .open span { display: none; } .bar { gap: 10px; } }
 @media (max-width: 760px) { .seg[aria-label="Pantalla"] { display: none; } }
-@media (max-width: 560px) { .bar .open { padding: 0 10px; } .bar .open span { display: none; } .vsel { width: 88px; } .seg button { padding: 0 8px; } .cbt, .cnt { padding: 0 8px !important; } }
-@media (max-width: 380px) { .bar { gap: 4px; padding: 0 6px; } .bar .end { gap: 4px; } .vsel { width: 78px; } .cbt, .cnt, .bar .open { padding: 0 7px !important; } }
-@media (max-width: 900px) { .seg--v { display: none; } .vsel { display: block; } }
+@media (max-width: 560px) { .bar .open { padding: 0 10px; } .bar .open span { display: none; } .seg button { padding: 0 8px; } .cbt, .cnt { padding: 0 8px !important; } }
+@media (max-width: 380px) { .bar { gap: 4px; padding: 0 6px; } .bar .end { gap: 4px; } .cbt, .cnt, .bar .open { padding: 0 7px !important; } }
+@media (max-width: 900px) { }
 .bar a.open { white-space: nowrap; }
 @media (max-width: 900px) { .panel { left: 8px; right: 8px; width: auto; } .cnt { padding: 0 10px; } }
-@media (max-width: 560px) { .cbt b { display: none; } .cbt { padding: 0 10px; } .bar { gap: 6px; padding: 0 8px; } .cbt, .cnt, .vsel, .seg button { font-size: 13px; } .seg[aria-label="Pantalla"] { display: none; } .bar .end { gap: 6px; } }
+@media (max-width: 560px) { .cbt b { display: none; } .cbt { padding: 0 10px; } .bar { gap: 6px; padding: 0 8px; } .cbt, .cnt, .seg button { font-size: 13px; } .seg[aria-label="Pantalla"] { display: none; } .bar .end { gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <header class="bar">
   <img src="web/assets/img/wordmark-reverse.svg" alt="Authentic Branding" width="104" height="26">
-  <div class="seg seg--v" role="group" aria-label="Versión" id="vers"></div>
-  <select class="vsel" id="vsel" aria-label="Versión"></select>
   <div class="seg" role="group" aria-label="Idioma">
     <button type="button" data-l="es" aria-pressed="true" aria-label="Español">ES</button>
     <button type="button" data-l="en" aria-pressed="false" aria-label="English">EN</button>
@@ -141,32 +137,29 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
   </form>
   <div class="pcard" id="pCom">
     <div class="phd"><h2>Comentarios</h2><button class="px" id="pClose" type="button" aria-label="Cerrar">&times;</button></div>
-    <p class="cinfo" id="cinfo">Toca «Comentar» y luego la sección que quieres comentar. Cada comentario queda con su versión y su sección.</p>
-    <div class="fil" role="group" aria-label="Qué comentarios ver"><button type="button" data-f="all" aria-pressed="true">Todas</button><button type="button" data-f="this" aria-pressed="false">Esta versión</button><button type="button" data-f="like" aria-pressed="false">Elegidas</button></div>
+    <p class="cinfo" id="cinfo">Toca «Comentar» y luego la sección que quieres comentar. Cada comentario queda con su sección.</p>
+    <div class="fil" role="group" aria-label="Qué comentarios ver"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="like" aria-pressed="false">Elegidas</button></div>
     <ol class="cl" id="clist"></ol>
     <button type="button" class="cdt" id="cdoneT" hidden></button>
   </div>
 </aside>
 <script>
-const NAMES = { v8: 'Final', v1: 'Original', v2: 'Titular', v3: 'Huella', v4: 'Retrato', v5: 'Editorial', v6: 'Fija', v7: 'Panorama' };
 const SECS = { inicio: 'Inicio', 'marcas-y-lideres': 'Marcas y líderes', servicios: 'Servicios', trabajo: 'Nuestro trabajo', eventos: 'Eventos', ale: 'Hola, soy Ale', filosofia: 'Filosofía', cierre: 'Contacto', metodo: 'Método', galeria: 'Galería de trabajos', dupla: 'La dupla', pie: 'Pie de página' };
-const KEYS = ['v8', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7'], label = k => k === 'v8' ? 'Versión final' : `Versión ${k[1]}, ${NAMES[k]}`;
+/* only the final design is left (folder v8). Comments made on earlier designs keep their route in the database and open the same section here */
+const v = 'v8';
 const q = new URLSearchParams(location.search);
-let v = NAMES['v' + q.get('v')] ? 'v' + q.get('v') : 'v8', l = q.get('l') === 'en' ? 'en' : 'es', d = innerWidth <= 560 || q.get('d') === 'mob' ? 'mob' : 'desk', here = SECS[q.get('s')] ? q.get('s') : 'inicio', keep = here !== 'inicio' ? here : '';
+let l = q.get('l') === 'en' ? 'en' : 'es', d = innerWidth <= 560 || q.get('d') === 'mob' ? 'mob' : 'desk', here = SECS[q.get('s')] ? q.get('s') : 'inicio', keep = here !== 'inicio' ? here : '';
 const fd = document.getElementById('fd'), fm = document.getElementById('fm');
-document.getElementById('vers').innerHTML = KEYS.map(k => `<button type="button" data-v="${k}" aria-label="${label(k)}"><b>${k === 'v8' ? 'Final' : k[1]}</b>${k === 'v8' ? '' : `<span>${NAMES[k]}</span>`}</button>`).join('');
-document.getElementById('vsel').innerHTML = KEYS.map(k => `<option value="${k}">${k === 'v8' ? 'Final' : k[1] + '. ' + NAMES[k]}</option>`).join('');
 function frame() { return d === 'desk' ? fd : fm; }
 const rt = () => v + '-' + l, isRt = r => /^v[1-8]-(es|en)(:|$)/.test(r || '');
-const take = r => { const [a] = r.split(':'); [v, l] = a.split('-'); };
+const take = r => { l = r.slice(3, 5); };
 const href = () => `web/${v}/${l}/index.html`;
 let shown = { fd: '', fm: '' };                       // what each frame shows, told by the page itself
 function bar() {
-  for (const [k, x] of [['v', v], ['l', l], ['d', d]]) document.querySelectorAll(`[data-${k}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset[k] === x));
-  document.getElementById('vsel').value = v;
+  for (const [k, x] of [['l', l], ['d', d]]) document.querySelectorAll(`[data-${k}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset[k] === x));
   document.getElementById('open').href = href() + (here !== 'inicio' ? '#ver=' + here : '');
-  document.title = `${label(v)} · ${SECS[here] || ''}`;
-  history.replaceState(null, '', `?v=${v[1]}&l=${l}&d=${d}`);
+  document.title = `Authentic Branding · ${SECS[here] || ''}`;
+  history.replaceState(null, '', `?l=${l}&d=${d}`);
 }
 function load() {
   document.getElementById('desk').hidden = d !== 'desk';
@@ -182,10 +175,9 @@ function fit() {
   if (!w) return;
   fd.style.transform = `scale(${s})`; fd.style.width = (w / s) + 'px'; fd.style.height = (h / s) + 'px';
 }
-/* changing version, language or screen stays on the same section, to compare it */
+/* changing language or screen stays on the same section, to compare it */
 const change = fn => { keep = here !== 'inicio' ? here : ''; if (draft) closeComposer(); fn(); load(); };
-document.addEventListener('click', e => { const b = e.target.closest('[data-v],[data-l],[data-d]'); if (!b) return; change(() => { if (b.dataset.v) v = b.dataset.v; if (b.dataset.l) l = b.dataset.l; if (b.dataset.d) d = b.dataset.d; }); });
-document.getElementById('vsel').addEventListener('change', e => change(() => { v = e.target.value; }));
+document.addEventListener('click', e => { const b = e.target.closest('[data-l],[data-d]'); if (!b) return; change(() => { if (b.dataset.l) l = b.dataset.l; if (b.dataset.d) d = b.dataset.d; }); });
 addEventListener('resize', () => { if (innerWidth <= 560 && d !== 'mob') { d = 'mob'; load(); } else fit(); });
 /* ---------------- review comments: table ab_feedback and bucket ab-feedback in Authentic Branding's own Supabase
    project (see website/review/README.md). SBK is the public "anon" key: row security decides what it may do.
@@ -197,7 +189,7 @@ const QKEY = 'ab-comment-queue', NKEY = 'ab-comment-name';
 const $ = s => document.querySelector(s);
 let cmode = false, list = [], online = false, draft = null, files = [], pendingGo = null;
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const verName = r => isRt(r) ? label(r.slice(0, 2)) : 'Versión anterior';
+const verName = r => (r || '').startsWith(v + '-') ? 'Página de inicio' : 'Diseños anteriores';
 const secName = r => SECS[(r || '').split(':')[1]] || 'Página', isLike = c => /like/.test(c.version || '');
 const pageName = r => isRt(r) ? `${verName(r)} · ${secName(r)} · ${r.slice(3, 5).toUpperCase()}` : verName(r);
 let filter = 'all';
@@ -247,11 +239,11 @@ function drawList() {
   const all = numbered();
   const open = all.filter(c => c.status !== 'done').length;
   $('#ccount').textContent = open || '';
-  $('#cinfo').textContent = online || !all.length ? 'Toca «Comentar» y luego la sección que quieres comentar. Cada comentario queda con su versión y su sección.' : 'Tus comentarios están guardados solo en este navegador. Se enviarán solos cuando haya conexión con la base de datos.';
+  $('#cinfo').textContent = online || !all.length ? 'Toca «Comentar» y luego la sección que quieres comentar. Cada comentario queda con su sección.' : 'Tus comentarios están guardados solo en este navegador. Se enviarán solos cuando haya conexión con la base de datos.';
   const done = all.length - open;
   $('#cdoneT').hidden = !done; $('#cdoneT').textContent = showDone ? 'Ocultar resueltos' : `Ver resueltos (${done})`;
-  const see = all.filter(c => (showDone || c.status !== 'done') && (filter === 'all' || (filter === 'like' ? isLike(c) : (c.route || '').startsWith(v + '-'))));
-  const order = Object.keys(SECS), sk = c => (isRt(c.route) ? (c.route[1] === '8' ? '0' : c.route[1]) : '9') + String(order.indexOf((c.route || '').split(':')[1]) + 10) + String(1e5 - c.n);
+  const see = all.filter(c => (showDone || c.status !== 'done') && (filter === 'all' || isLike(c)));
+  const order = Object.keys(SECS), sk = c => ((c.route || '').startsWith(v + '-') ? '0' : '1') + String(order.indexOf((c.route || '').split(':')[1]) + 10) + String(1e5 - c.n);
   see.sort((a, b) => sk(a) < sk(b) ? -1 : 1); let head = '';
   $('#clist').innerHTML = see.map(c => { const h = verName(c.route), t = h !== head ? `<li class="ch">${h}</li>` : ''; head = h; return t + `<li data-id="${c.id}" class="${c.status === 'done' ? 'done' : ''}${isLike(c) ? ' like' : ''}">
     <i>${c.n}</i><div><button type="button" class="cpg" data-cgo="${c.id}">${esc(isRt(c.route) ? secName(c.route) : 'Página')}</button>${isLike(c) ? '<em>Elegida</em>' : ''}
@@ -307,12 +299,12 @@ $('#comp').addEventListener('submit', async e => {
   b.disabled = false; b.textContent = 'Enviar comentario';
   closeComposer(); panel(true); drawList();
 });
-/* jump to a comment: switch version and device if needed, then scroll to its pin */
+/* jump to a comment: switch language and device if needed, then scroll to its pin */
 $('#clist').addEventListener('click', e => {
   const g = e.target.closest('[data-cgo]'); if (!g) return;
   const c = numbered().find(x => x.id === g.dataset.cgo); if (!c) return;
-  const msg = { t: 'cgo', route: c.route, y: c.y, id: c.id };
-  if (!isRt(c.route)) return; if (innerWidth <= 900) panel(false);
+  if (!isRt(c.route)) return;
+  const msg = { t: 'cgo', route: v + c.route.slice(2), y: c.y, id: c.id }; if (innerWidth <= 900) panel(false);
   d = innerWidth <= 900 ? d : c.device; take(c.route); keep = '';
   if (shown[frame().id] === rt()) { load(); send(msg); } else { pendingGo = msg; load(); }
 });

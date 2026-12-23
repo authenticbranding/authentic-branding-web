@@ -1,4 +1,4 @@
-/* Motion and controls shared by the seven versions. Without this file, or with reduced motion, every page shows its full content. */
+/* Base motion and controls: menu, entrances, language. Without this file, or with reduced motion, every page shows its full content. */
 (() => {
   window.AB = 1;
   const D = document, H = D.documentElement, live = H.classList.contains('live');
