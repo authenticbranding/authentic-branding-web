@@ -120,7 +120,7 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
     <button type="button" data-d="desk" aria-pressed="true">Escritorio</button>
     <button type="button" data-d="mob" aria-pressed="false">Celular</button>
   </div>
-  <div class="end"><a class="open" id="open" href="web/v1/es/index.html" target="_blank" rel="noopener" aria-label="Ver en pantalla completa, en una ventana nueva"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5"/></svg><span>Pantalla completa</span></a>
+  <div class="end"><a class="open" id="open" href="web/v8/es/index.html" target="_blank" rel="noopener" aria-label="Ver en pantalla completa, en una ventana nueva"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5"/></svg><span>Pantalla completa</span></a>
     <button class="cbt" id="cbt" type="button" aria-pressed="false"><b aria-hidden="true">+</b><span class="lbl">Comentar</span></button>
     <button class="cnt" id="cfab" type="button" aria-expanded="false" aria-controls="panel"><span class="lbl">Comentarios</span> <span id="ccount"></span></button></div>
 </header>
@@ -148,15 +148,16 @@ body { margin: 0; height: 100svh; display: flex; flex-direction: column; backgro
   </div>
 </aside>
 <script>
-const NAMES = { v1: 'Original', v2: 'Titular', v3: 'Huella', v4: 'Retrato', v5: 'Editorial', v6: 'Fija', v7: 'Panorama' };
-const SECS = { inicio: 'Inicio', 'marcas-y-lideres': 'Marcas y líderes', servicios: 'Lo que hacemos', trabajo: 'Nuestro trabajo', eventos: 'Eventos', ale: 'Hola, soy Ale', filosofia: 'Filosofía', cierre: 'Cierre', metodo: 'Método', galeria: 'Galería de trabajos', dupla: 'La dupla', pie: 'Pie de página' };
+const NAMES = { v8: 'Final', v1: 'Original', v2: 'Titular', v3: 'Huella', v4: 'Retrato', v5: 'Editorial', v6: 'Fija', v7: 'Panorama' };
+const SECS = { inicio: 'Inicio', 'marcas-y-lideres': 'Marcas y líderes', servicios: 'Servicios', trabajo: 'Nuestro trabajo', eventos: 'Eventos', ale: 'Hola, soy Ale', filosofia: 'Filosofía', cierre: 'Contacto', metodo: 'Método', galeria: 'Galería de trabajos', dupla: 'La dupla', pie: 'Pie de página' };
+const KEYS = ['v8', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7'], label = k => k === 'v8' ? 'Versión final' : `Versión ${k[1]}, ${NAMES[k]}`;
 const q = new URLSearchParams(location.search);
-let v = NAMES['v' + q.get('v')] ? 'v' + q.get('v') : 'v1', l = q.get('l') === 'en' ? 'en' : 'es', d = innerWidth <= 560 || q.get('d') === 'mob' ? 'mob' : 'desk', here = SECS[q.get('s')] ? q.get('s') : 'inicio', keep = here !== 'inicio' ? here : '';
+let v = NAMES['v' + q.get('v')] ? 'v' + q.get('v') : 'v8', l = q.get('l') === 'en' ? 'en' : 'es', d = innerWidth <= 560 || q.get('d') === 'mob' ? 'mob' : 'desk', here = SECS[q.get('s')] ? q.get('s') : 'inicio', keep = here !== 'inicio' ? here : '';
 const fd = document.getElementById('fd'), fm = document.getElementById('fm');
-document.getElementById('vers').innerHTML = Object.entries(NAMES).map(([k, n]) => `<button type="button" data-v="${k}" aria-label="Versión ${k[1]}, ${n}"><b>${k[1]}</b><span>${n}</span></button>`).join('');
-document.getElementById('vsel').innerHTML = Object.entries(NAMES).map(([k, n]) => `<option value="${k}">${k[1]}. ${n}</option>`).join('');
+document.getElementById('vers').innerHTML = KEYS.map(k => `<button type="button" data-v="${k}" aria-label="${label(k)}"><b>${k === 'v8' ? 'Final' : k[1]}</b>${k === 'v8' ? '' : `<span>${NAMES[k]}</span>`}</button>`).join('');
+document.getElementById('vsel').innerHTML = KEYS.map(k => `<option value="${k}">${k === 'v8' ? 'Final' : k[1] + '. ' + NAMES[k]}</option>`).join('');
 function frame() { return d === 'desk' ? fd : fm; }
-const rt = () => v + '-' + l, isRt = r => /^v[1-7]-(es|en)(:|$)/.test(r || '');
+const rt = () => v + '-' + l, isRt = r => /^v[1-8]-(es|en)(:|$)/.test(r || '');
 const take = r => { const [a] = r.split(':'); [v, l] = a.split('-'); };
 const href = () => `web/${v}/${l}/index.html`;
 let shown = { fd: '', fm: '' };                       // what each frame shows, told by the page itself
@@ -164,7 +165,7 @@ function bar() {
   for (const [k, x] of [['v', v], ['l', l], ['d', d]]) document.querySelectorAll(`[data-${k}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset[k] === x));
   document.getElementById('vsel').value = v;
   document.getElementById('open').href = href() + (here !== 'inicio' ? '#ver=' + here : '');
-  document.title = `Versión ${v[1]}, ${NAMES[v]} · ${SECS[here] || ''}`;
+  document.title = `${label(v)} · ${SECS[here] || ''}`;
   history.replaceState(null, '', `?v=${v[1]}&l=${l}&d=${d}`);
 }
 function load() {
@@ -196,7 +197,7 @@ const QKEY = 'ab-comment-queue', NKEY = 'ab-comment-name';
 const $ = s => document.querySelector(s);
 let cmode = false, list = [], online = false, draft = null, files = [], pendingGo = null;
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const verName = r => isRt(r) ? `Versión ${r[1]}, ${NAMES[r.slice(0, 2)]}` : 'Versión anterior';
+const verName = r => isRt(r) ? label(r.slice(0, 2)) : 'Versión anterior';
 const secName = r => SECS[(r || '').split(':')[1]] || 'Página', isLike = c => /like/.test(c.version || '');
 const pageName = r => isRt(r) ? `${verName(r)} · ${secName(r)} · ${r.slice(3, 5).toUpperCase()}` : verName(r);
 let filter = 'all';
@@ -250,7 +251,7 @@ function drawList() {
   const done = all.length - open;
   $('#cdoneT').hidden = !done; $('#cdoneT').textContent = showDone ? 'Ocultar resueltos' : `Ver resueltos (${done})`;
   const see = all.filter(c => (showDone || c.status !== 'done') && (filter === 'all' || (filter === 'like' ? isLike(c) : (c.route || '').startsWith(v + '-'))));
-  const order = Object.keys(SECS), sk = c => (isRt(c.route) ? c.route[1] : '9') + String(order.indexOf((c.route || '').split(':')[1]) + 10) + String(1e5 - c.n);
+  const order = Object.keys(SECS), sk = c => (isRt(c.route) ? (c.route[1] === '8' ? '0' : c.route[1]) : '9') + String(order.indexOf((c.route || '').split(':')[1]) + 10) + String(1e5 - c.n);
   see.sort((a, b) => sk(a) < sk(b) ? -1 : 1); let head = '';
   $('#clist').innerHTML = see.map(c => { const h = verName(c.route), t = h !== head ? `<li class="ch">${h}</li>` : ''; head = h; return t + `<li data-id="${c.id}" class="${c.status === 'done' ? 'done' : ''}${isLike(c) ? ' like' : ''}">
     <i>${c.n}</i><div><button type="button" class="cpg" data-cgo="${c.id}">${esc(isRt(c.route) ? secName(c.route) : 'Página')}</button>${isLike(c) ? '<em>Elegida</em>' : ''}
