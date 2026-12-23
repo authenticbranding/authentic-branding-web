@@ -1,0 +1,21 @@
+/* 3. Dark. A DNA helix becomes a fingerprint; the after opens from the center */
+.v3 .who{--bg:#F9F6EF;--fg:#2E2E2E;--mut:#5C5953;--acc:#FF6B5B;--soft:#EEE8DB;--btn:#2E2E2E;--btnf:#F9F6EF;--btnh:#FF6B5B;--d:none;--l:block}.v3 .ale{--bg:#F9F6EF;--fg:#2E2E2E;--mut:#5C5953;--acc:#FF6B5B;--soft:#EEE8DB;--btn:#2E2E2E;--btnf:#F9F6EF;--btnh:#FF6B5B;--d:none;--l:block}
+.live .hero{height:300svh}.hero__s{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;text-align:center}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}.live .hero__still{display:none}.hero__still{position:absolute;width:min(80vw,640px);opacity:.25}
+.hero__h{position:relative;grid-area:1/1;display:grid;place-items:center;width:100%;padding-inline:var(--pad);font:400 clamp(2.5rem,6.4vw,6.8rem)/1.02 'Archivo Black',sans-serif;letter-spacing:-.03em}
+.hero__h em{font-style:normal;color:#D5DB89}.live .hero__h span{grid-area:1/1;max-width:13em;transition:opacity .7s,transform 1s var(--ease);text-wrap:balance}
+.live .hero__b{opacity:0;transform:translateY(70px)}.live .is-two .hero__a{opacity:0;transform:translateY(-70px)}.live .is-two .hero__b{opacity:1;transform:none}
+.hero__f{position:absolute;inset:auto 0 clamp(28px,5svh,56px);padding-inline:var(--pad);display:flex;justify-content:space-between;align-items:center;gap:20px 48px;flex-wrap:wrap;text-align:left}.hero__f .lead{max-width:27em}
+html:not(.live) .hero__s{position:relative;height:auto;min-height:100svh;padding:120px 0 60px}html:not(.live) .hero__f{position:relative;inset:auto}html:not(.live) .hero__h{display:block}
+.live .hero__s>:is(.hero__h,.hero__f){animation:in 1.2s .5s both}@keyframes in{from{opacity:0}}
+.live .ba__item{display:grid;grid-template-columns:clamp(230px,23vw,360px) minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:center}.ba__info{order:-1;display:grid;gap:14px}.live .ba--stage .ba__frame{width:min(100%,calc((100svh - 210px)*1.6));justify-self:end}
+.who,.ale{padding-block:var(--sec)}.who .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,96px);margin-top:clamp(40px,5vw,80px)}.who article{display:grid;gap:10px;align-content:start}.who article:nth-child(2){margin-top:clamp(0px,9vw,150px)}.who .fr{margin-bottom:14px}.who .fr img{width:min(100%,30rem)}.duo__s{font-weight:600;color:var(--mut)}
+.ale .wrap{display:grid;grid-template-columns:6fr 5fr;gap:clamp(32px,6vw,112px);align-items:center}.ale__p{order:2}.ale__t{display:grid;gap:28px}
+.phi{text-align:center}
+@media(max-width:760px){.live .ba__item{grid-template-columns:1fr}.ba__info{order:0}.live .ba--stage .ba__frame{width:auto;justify-self:center}.who .duo,.ale .wrap{grid-template-columns:1fr}.ale__p{order:0}.hero__h{padding-bottom:150px}.hero__f .lead{font-size:1.05rem}.hero__f{bottom:0;padding-block:18px 24px;background:#2E2E2E}}
+
+.svc__s{padding:var(--sec) var(--pad)}.svc ol{display:grid;gap:56px}.svc li{display:grid;gap:20px;max-width:36rem}.svc .h2{font-size:clamp(2.2rem,4.4vw,4.6rem)}.svc ul{display:flex;flex-wrap:wrap;gap:8px}.svc ul li{display:block;background:var(--soft);padding:8px 14px;font-weight:500;font-size:.98rem}
+.svc__h{font:600 1.2rem Raleway,sans-serif;color:var(--mut)}html:not(.live) .svc__h{margin-bottom:32px}
+.live .svc{height:460svh}.live .svc__s{position:sticky;top:0;height:100svh;overflow:hidden;padding-block:0;display:grid;align-items:center}.svc__s canvas{position:absolute;inset:0;width:100%;height:100%}.live .svc__h{position:absolute;left:var(--pad);top:clamp(80px,13svh,130px)}
+.live .svc ol{position:relative;width:min(44vw,38rem)}.live .svc ol>li{grid-area:1/1;align-self:center;opacity:0;visibility:hidden;transform:translateY(46px);transition:opacity .35s,transform .7s var(--ease),visibility .35s}.live .svc ol>li.is-on{opacity:1;visibility:visible;transform:none;transition-delay:.12s}
+@media(max-width:760px){.live .svc__s{align-items:end;padding-bottom:28px}.live .svc__h{top:22px}.live .svc ol{width:100%}.live .svc ol>li{align-self:start;gap:12px}.svc .h2{font-size:1.9rem}.svc ul{gap:6px}.svc ul li{padding:5px 10px;font-size:.9rem}}

@@ -1,1 +1,341 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Authentic Branding</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#2E2E2E;color:#F9F6EF;font:500 18px/1.5 system-ui,sans-serif}</style></head><body><p>Nueva versión en preparación.</p></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authentic Branding: 7 versiones del sitio web</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="web/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="web/assets/fonts/fonts.css">
+<style>
+/* Authentic Branding, review frame. Same system as the Zolid and Tigrilo reviews. */
+:root {
+  --c-bg: #E6DED0; --c-bar: #2E2E2E; --c-bar-2: #454442; --c-bar-ink: #F9F6EF; --c-bar-muted: #C5BFB3;
+  --c-amber: #FF6B5B; --c-charcoal: #2E2E2E; --c-frame: #1C1C1C; --c-ink: #2E2E2E; --c-muted: #5A554E; --c-card: #F9F6EF;
+  --font: "Raleway", ui-sans-serif, system-ui, sans-serif; --bar-h: 60px; --dur: 220ms; --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; height: 100svh; display: flex; flex-direction: column; background: var(--c-bg); color: var(--c-ink); font-family: var(--font); font-weight: 500; font-size: 14px; font-feature-settings: 'lnum' 1; }
+.bar { flex: none; height: var(--bar-h); display: flex; align-items: center; gap: 20px; padding: 0 20px; background: var(--c-bar); color: var(--c-bar-ink); }
+.bar img { height: 26px; width: auto; display: block; }
+.bar .title { color: var(--c-bar-muted); white-space: nowrap; }
+.seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--c-bar-2); }
+.seg button { min-height: 38px; padding: 0 14px; border: 0; background: none; color: var(--c-bar-muted); font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.seg button:hover { color: var(--c-bar-ink); }
+.seg button[aria-pressed="true"] { background: var(--c-amber); color: var(--c-charcoal); }
+.seg button:active { transform: scale(0.97); }
+.bar .end { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.bar a { color: var(--c-bar-ink); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: var(--c-amber); text-underline-offset: 0.3em; }
+:focus-visible { outline: 2px solid var(--c-amber); outline-offset: 2px; }
+.stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: 20px 20px 30px; overflow: hidden; position: relative; }
+.note { position: absolute; left: 20px; bottom: 8px; color: var(--c-muted); font-size: 12px; margin: 0; }
+.desk { width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; background: var(--c-frame); box-shadow: 0 24px 60px -30px color-mix(in oklab, var(--c-charcoal) 60%, transparent); }
+.desk .chrome { flex: none; height: 34px; display: flex; align-items: center; gap: 12px; padding: 0 14px; color: var(--c-bar-muted); font-size: 12px; }
+.desk .chrome b { flex: 1; max-width: 520px; margin: 0 auto; text-align: center; font-weight: 500; background: var(--c-bar-2); border-radius: 5px; padding: 4px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.desk .vp { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--c-bg); }
+.desk iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; width: 1440px; }
+.mob { width: 414px; height: min(866px, 100%); padding: 12px; border-radius: 52px; background: var(--c-frame); box-shadow: 0 24px 60px -30px color-mix(in oklab, var(--c-charcoal) 60%, transparent); }
+.mob .vp { width: 390px; height: 100%; border-radius: 40px; overflow: hidden; position: relative; background: var(--c-bg); transform-origin: 0 0; }
+.mob iframe { width: 390px; height: 100%; border: 0; display: block; }
+[hidden] { display: none !important; }
+@media (max-width: 900px) { .bar .title, .bar .open { display: none; } .bar { gap: 10px; padding: 0 12px; } .stage { padding: 0; } .desk, .mob { border-radius: 0; padding: 0; width: 100%; height: 100%; } .mob .vp { width: 100%; border-radius: 0; } .mob iframe { width: 100%; } .note { display: none; } }
+@media (max-width: 560px) { .bar img { display: none; } .seg button { padding: 0 10px; } .vsel { max-width: 104px; padding: 0 4px; } .cnt .lbl { display: none; } .cnt::before { content: 'Ver'; } }
+/* review comments: a floating panel under the bar, stored in Supabase (table ab_feedback) */
+.cbt, .cnt { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px 0 10px; border: 0; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color var(--dur) var(--ease), transform 160ms var(--ease); }
+.cbt { background: var(--c-amber); color: var(--c-charcoal); }
+.cbt b { width: 20px; height: 20px; border-radius: 50%; background: color-mix(in oklab, var(--c-charcoal) 16%, transparent); display: grid; place-items: center; font-size: 15px; line-height: 1; }
+.cbt.on { background: var(--c-bar-ink); }
+.cnt { background: var(--c-bar-2); color: var(--c-bar-ink); padding: 0 14px; }
+.cnt #ccount { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--c-amber); color: var(--c-charcoal); font-size: 11.5px; }
+.cnt #ccount:empty { display: none; }
+.cbt:active, .cnt:active { transform: scale(0.97); }
+.panel { position: fixed; right: 16px; top: calc(var(--bar-h) + 12px); z-index: 30; width: 380px; display: none; flex-direction: column; gap: 12px; max-height: calc(100svh - var(--bar-h) - 32px); overflow: auto; scrollbar-width: thin; box-shadow: 0 24px 60px -12px color-mix(in oklab, var(--c-charcoal) 45%, transparent); }
+.panel.open { display: flex; }
+.pcard { background: var(--c-card); padding: 18px 18px 8px; }
+.phd { display: flex; align-items: center; justify-content: space-between; }
+.phd h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.px { border: 0; background: none; font: inherit; font-size: 26px; line-height: 1; color: var(--c-muted); padding: 0 4px; cursor: pointer; }
+.cinfo { margin: 0 0 6px; font-size: 13px; color: var(--c-muted); line-height: 1.45; }
+.cl { list-style: none; margin: 0; padding: 0; }
+.cl li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 12px 6px; transition: background-color .3s; }
+.cl li.hl { background: #F1E3DC; }
+.cl li > i { width: 24px; height: 24px; border-radius: 12px 12px 12px 2px; background: var(--c-amber); color: var(--c-charcoal); font-style: normal; font-size: 11.5px; font-weight: 600; display: grid; place-items: center; }
+.cl li.done > i { background: oklch(80% 0.006 90); }
+.cl li.done p { color: var(--c-muted); }
+.cm { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--c-muted); }
+.cm b { color: var(--c-ink); font-size: 13px; }
+.cpg { border: 0; background: none; padding: 0; font: inherit; font-size: 12px; font-weight: 600; color: var(--c-ink); text-decoration: underline; text-decoration-color: var(--c-amber); text-underline-offset: 0.25em; margin: 3px 0 6px; text-align: left; cursor: pointer; }
+.cl p { margin: 0; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.cims { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cims img { width: 64px; height: 64px; object-fit: cover; display: block; }
+.cdt { border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--c-muted); padding: 12px 6px 14px; cursor: pointer; }
+.cdone { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: var(--c-muted); cursor: pointer; }
+.comp { background: var(--c-card); padding: 16px; box-shadow: 0 0 0 2px var(--c-amber); display: flex; flex-direction: column; gap: 10px; }
+.chd { display: flex; flex-direction: column; gap: 2px; }
+.chd b { font-size: 14px; } .chd span { font-size: 12px; color: var(--c-muted); }
+.comp textarea { font: inherit; font-weight: 500; font-size: 14px; border: 0; background: #EEE7DA; padding: 10px; resize: vertical; min-height: 90px; color: var(--c-ink); }
+.drop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; background: #EEE7DA; font-size: 12px; color: var(--c-muted); transition: border-color .2s, background-color .2s; }
+.drop.over { border-color: var(--c-amber); background: #F1E3DC; }
+.drop button { border: 0; background: none; padding: 0; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--c-ink); text-decoration: underline; text-decoration-color: var(--c-amber); cursor: pointer; }
+.cths { display: flex; flex-wrap: wrap; gap: 8px; }
+.cths:empty { display: none; }
+.cths span { position: relative; }
+.cths img { width: 62px; height: 62px; object-fit: cover; display: block; }
+.cths button { position: absolute; right: -6px; top: -6px; width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--c-charcoal); color: #fff; font-size: 13px; line-height: 1; cursor: pointer; }
+.nm { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--c-muted); }
+.nm input { flex: 1; font: inherit; font-size: 13px; border: 0; padding: 8px 10px; color: var(--c-ink); background: #EEE7DA; }
+.cft { display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
+.ccancel { border: 0; background: none; font: inherit; font-size: 12.5px; color: var(--c-muted); cursor: pointer; }
+.csend { border: 0; background: var(--c-charcoal); color: var(--c-bar-ink); font: inherit; font-weight: 600; padding: 10px 16px; cursor: pointer; }
+.csend:disabled { opacity: .6; }
+.seg--v button { display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; } .seg--v b { font-weight: 700; }
+.vsel { display: none; min-height: 38px; border: 0; background: var(--c-bar-2); color: var(--c-bar-ink); font: inherit; font-weight: 600; padding: 0 8px; }
+.kind { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .kind input { position: absolute; opacity: 0; } .kind span { display: grid; place-items: center; min-height: 42px; background: #EEE7DA; font-weight: 600; font-size: 13px; cursor: pointer; } .kind input:checked + span { background: var(--c-amber); } .kind input[value=like]:checked + span { background: #D5DB89; } .kind input:focus-visible + span { outline: 2px solid var(--c-charcoal); }
+.fil { display: flex; gap: 4px; margin: 10px 0 4px; } .fil button { border: 0; background: #EEE7DA; font: inherit; font-size: 12.5px; font-weight: 600; min-height: 34px; padding: 0 12px; cursor: pointer; color: var(--c-ink); } .fil button[aria-pressed="true"] { background: var(--c-charcoal); color: var(--c-bar-ink); }
+.cl li.ch { display: block; padding: 18px 6px 2px; font-weight: 700; font-size: 15px; } .cl li.ch0 { display: block; color: var(--c-muted); padding: 16px 6px; } .cl li.like > i { background: #D5DB89; } .cl em { font-style: normal; font-size: 11.5px; font-weight: 700; background: #D5DB89; padding: 2px 7px; margin-left: 8px; } .cl .cpg { font-size: 13.5px; } .cl .cm { margin-top: 6px; }
+@media (max-width: 1560px) { .bar .open { display: none; } }
+@media (max-width: 1380px) { .seg--v span { display: none; } }
+@media (max-width: 1010px) { .bar img { display: none; } .bar { gap: 10px; } }
+@media (max-width: 380px) { .vsel { width: 92px; } .cbt, .cnt { padding: 0 8px !important; } }
+@media (max-width: 900px) { .seg--v { display: none; } .vsel { display: block; } }
+.bar a.open { white-space: nowrap; }
+@media (max-width: 900px) { .panel { left: 8px; right: 8px; width: auto; } .cnt { padding: 0 10px; } }
+@media (max-width: 560px) { .cbt b { display: none; } .cbt { padding: 0 10px; } .bar { gap: 6px; padding: 0 8px; } .cbt, .cnt, .vsel, .seg button { font-size: 13px; } .seg[aria-label="Pantalla"] { display: none; } .bar .end { gap: 6px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <img src="web/assets/img/wordmark-reverse.svg" alt="Authentic Branding" width="104" height="26">
+  <div class="seg seg--v" role="group" aria-label="Versión" id="vers"></div>
+  <select class="vsel" id="vsel" aria-label="Versión"></select>
+  <div class="seg" role="group" aria-label="Idioma">
+    <button type="button" data-l="es" aria-pressed="true" aria-label="Español">ES</button>
+    <button type="button" data-l="en" aria-pressed="false" aria-label="English">EN</button>
+  </div>
+  <div class="seg" role="group" aria-label="Pantalla">
+    <button type="button" data-d="desk" aria-pressed="true">Escritorio</button>
+    <button type="button" data-d="mob" aria-pressed="false">Celular</button>
+  </div>
+  <div class="end"><a class="open" id="open" href="web/v1/es/index.html" target="_blank" rel="noopener">Abrir la web</a>
+    <button class="cbt" id="cbt" type="button" aria-pressed="false"><b aria-hidden="true">+</b><span class="lbl">Comentar</span></button>
+    <button class="cnt" id="cfab" type="button" aria-expanded="false" aria-controls="panel"><span class="lbl">Comentarios</span> <span id="ccount"></span></button></div>
+</header>
+<main class="stage">
+  <div class="desk" id="desk"><div class="chrome" aria-hidden="true"><b id="url">authenticbranding</b></div><div class="vp" id="dvp"><iframe id="fd" title="Sitio web de Authentic Branding, escritorio"></iframe></div></div>
+  <div class="mob" id="mob" hidden><div class="vp"><iframe id="fm" title="Sitio web de Authentic Branding, celular"></iframe></div></div>
+  
+</main>
+<aside class="panel" id="panel" aria-label="Comentarios">
+  <form class="comp" id="comp" hidden>
+    <div class="chd"><b>Nuevo comentario</b><span id="compWhere"></span></div>
+    <div class="kind" role="radiogroup" aria-label="Tipo de comentario"><label><input type="radio" name="kind" value="like"><span>Me quedo con esta</span></label><label><input type="radio" name="kind" value="nota" checked><span>Cambiaría algo</span></label></div>
+    <textarea id="compTx" rows="4" placeholder="¿Qué cambiarías aquí?" aria-label="Comentario"></textarea>
+    <div class="drop" id="drop"><input type="file" id="compImg" accept="image/*" multiple hidden><button type="button" id="compAdd">Adjuntar imágenes</button><span>o arrástralas o pégalas aquí</span></div>
+    <div class="cths" id="compThumbs"></div>
+    <label class="nm">Tu nombre <input id="compName" maxlength="60" autocomplete="name"></label>
+    <div class="cft"><button type="button" class="ccancel" id="compCancel">Cancelar</button><button class="csend" id="compSend">Enviar comentario</button></div>
+  </form>
+  <div class="pcard" id="pCom">
+    <div class="phd"><h2>Comentarios</h2><button class="px" id="pClose" type="button" aria-label="Cerrar">&times;</button></div>
+    <p class="cinfo" id="cinfo">Toca «Comentar» y luego la sección que quieres comentar. Cada comentario queda con su versión y su sección.</p>
+    <div class="fil" role="group" aria-label="Qué comentarios ver"><button type="button" data-f="all" aria-pressed="true">Todas</button><button type="button" data-f="this" aria-pressed="false">Esta versión</button><button type="button" data-f="like" aria-pressed="false">Elegidas</button></div>
+    <ol class="cl" id="clist"></ol>
+    <button type="button" class="cdt" id="cdoneT" hidden></button>
+  </div>
+</aside>
+<script>
+const NAMES = { v1: 'Original', v2: 'Titular', v3: 'Huella', v4: 'Retrato', v5: 'Editorial', v6: 'Fija', v7: 'Panorama' };
+const SECS = { inicio: 'Inicio', 'marcas-y-lideres': 'Marcas y líderes', servicios: 'Lo que hacemos', trabajo: 'Nuestro trabajo', eventos: 'Eventos', ale: 'Hola, soy Ale', filosofia: 'Filosofía', cierre: 'Cierre', metodo: 'Método', galeria: 'Galería de trabajos', dupla: 'La dupla', pie: 'Pie de página' };
+const q = new URLSearchParams(location.search);
+let v = NAMES['v' + q.get('v')] ? 'v' + q.get('v') : 'v1', l = q.get('l') === 'en' ? 'en' : 'es', d = innerWidth <= 560 || q.get('d') === 'mob' ? 'mob' : 'desk', here = SECS[q.get('s')] ? q.get('s') : 'inicio', keep = here !== 'inicio' ? here : '';
+const fd = document.getElementById('fd'), fm = document.getElementById('fm');
+document.getElementById('vers').innerHTML = Object.entries(NAMES).map(([k, n]) => `<button type="button" data-v="${k}" aria-label="Versión ${k[1]}, ${n}"><b>${k[1]}</b><span>${n}</span></button>`).join('');
+document.getElementById('vsel').innerHTML = Object.entries(NAMES).map(([k, n]) => `<option value="${k}">${k[1]}. ${n}</option>`).join('');
+function frame() { return d === 'desk' ? fd : fm; }
+const rt = () => v + '-' + l, isRt = r => /^v[1-7]-(es|en)(:|$)/.test(r || '');
+const take = r => { const [a] = r.split(':'); [v, l] = a.split('-'); };
+const href = () => `web/${v}/${l}/index.html`;
+let shown = { fd: '', fm: '' };                       // what each frame shows, told by the page itself
+function bar() {
+  for (const [k, x] of [['v', v], ['l', l], ['d', d]]) document.querySelectorAll(`[data-${k}]`).forEach(b => b.setAttribute('aria-pressed', b.dataset[k] === x));
+  document.getElementById('vsel').value = v;
+  document.getElementById('open').href = href();
+  document.getElementById('url').textContent = `Versión ${v[1]}, ${NAMES[v]} · ${SECS[here] || ''}`;
+  history.replaceState(null, '', `?v=${v[1]}&l=${l}&d=${d}`);
+}
+function load() {
+  document.getElementById('desk').hidden = d !== 'desk';
+  document.getElementById('mob').hidden = d !== 'mob';
+  bar(); fit();
+  const f = frame();
+  if (shown[f.id] !== rt()) f.src = href(); else if (keep) { send({ t: 'sec', sec: keep }); keep = ''; }
+  if (typeof drawList === 'function' && ready) drawList();
+}
+let ready = false;
+function fit() {
+  const vp = document.getElementById('dvp'), w = vp.clientWidth, h = vp.clientHeight, s = Math.min(1, w / 1440);
+  if (!w) return;
+  fd.style.transform = `scale(${s})`; fd.style.width = (w / s) + 'px'; fd.style.height = (h / s) + 'px';
+}
+/* changing version, language or screen stays on the same section, to compare it */
+const change = fn => { keep = here !== 'inicio' ? here : ''; if (draft) closeComposer(); fn(); load(); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-v],[data-l],[data-d]'); if (!b) return; change(() => { if (b.dataset.v) v = b.dataset.v; if (b.dataset.l) l = b.dataset.l; if (b.dataset.d) d = b.dataset.d; }); });
+document.getElementById('vsel').addEventListener('change', e => change(() => { v = e.target.value; }));
+addEventListener('resize', () => { if (innerWidth <= 560 && d !== 'mob') { d = 'mob'; load(); } else fit(); });
+/* ---------------- review comments: table ab_feedback and bucket ab-feedback in Authentic Branding's own Supabase
+   project (see website/review/README.md). SBK is the public "anon" key: row security decides what it may do.
+   While SB is empty, or the database cannot be reached, comments wait in this browser and are sent once it answers. ---------------- */
+const SB = 'https://pwuvrqdoejvshaxhbxwl.supabase.co';
+const SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3dXZycWRvZWp2c2hheGhieHdsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4ODEwMTEsImV4cCI6MjExMzQ1NzAxMX0.HF_sHNz1cEt7qz-IwxopjneD2N3cLiNKFDviU-tfv4c';
+const HD = { apikey: SBK, Authorization: 'Bearer ' + SBK };
+const QKEY = 'ab-comment-queue', NKEY = 'ab-comment-name';
+const $ = s => document.querySelector(s);
+let cmode = false, list = [], online = false, draft = null, files = [], pendingGo = null;
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const verName = r => isRt(r) ? `Versión ${r[1]}, ${NAMES[r.slice(0, 2)]}` : 'Versión anterior';
+const secName = r => SECS[(r || '').split(':')[1]] || 'Página', isLike = c => /like/.test(c.version || '');
+const pageName = r => isRt(r) ? `${verName(r)} · ${secName(r)} · ${r.slice(3, 5).toUpperCase()}` : verName(r);
+let filter = 'all';
+let showDone = false;
+// anyone can write a row, so only pictures from our own bucket (or still in this browser) are ever drawn
+const pics = c => (c.images && c.images.length ? c.images.filter(u => SB && u.startsWith(SB + '/storage/v1/object/public/ab-feedback/')) : (c.pending && c.local) || []).map(esc);
+const queue = () => { try { return JSON.parse(localStorage.getItem(QKEY) || '[]'); } catch (e) { return []; } };
+const setQueue = qq => { try { localStorage.setItem(QKEY, JSON.stringify(qq)); return true; } catch (e) { return false; } };
+const numbered = () => { const all = [...list, ...queue().map((c, i) => ({ ...c, id: 'q' + i, pending: true }))].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)); all.forEach((c, i) => c.n = i + 1); return all; };
+function send(m) { const w = frame().contentWindow; if (w) w.postMessage(m, '*'); }
+
+async function loadComments() {
+  if (!SB) { drawList(); return; }
+  try {
+    const r = await fetch(`${SB}/rest/v1/ab_feedback?select=*&order=created_at.asc`, { headers: HD });
+    if (!r.ok) throw new Error(r.status);
+    list = await r.json(); online = true;
+    await flush();
+  } catch (e) { online = false; }
+  drawList();
+}
+async function upload(file) {
+  if (!SB) throw new Error('no database yet');
+  const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+  const path = `web/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const r = await fetch(`${SB}/storage/v1/object/ab-feedback/${path}`, { method: 'POST', headers: { ...HD, 'Content-Type': file.type || 'image/jpeg' }, body: file });
+  if (!r.ok) throw new Error('upload ' + r.status);
+  return `${SB}/storage/v1/object/public/ab-feedback/${path}`;
+}
+async function insert(row) {
+  if (!SB) throw new Error('no database yet');
+  const r = await fetch(`${SB}/rest/v1/ab_feedback`, { method: 'POST', headers: { ...HD, 'Content-Type': 'application/json', Prefer: 'return=representation' }, body: JSON.stringify(row) });
+  if (!r.ok) throw new Error('insert ' + r.status);
+  return (await r.json())[0];
+}
+const dataUrlToFile = (dd, i) => { const [h, b] = dd.split(','); const type = h.match(/:(.*?);/)[1]; const bin = atob(b); const a = new Uint8Array(bin.length); for (let j = 0; j < bin.length; j++) a[j] = bin.charCodeAt(j); return new File([a], `img${i}.${type.split('/')[1]}`, { type }); };
+async function flush() {
+  const qq = queue(); if (!qq.length) return;
+  const left = [];
+  for (const c of qq) {
+    try { const urls = []; for (const [i, dd] of (c.local || []).entries()) urls.push(await upload(dataUrlToFile(dd, i))); const { local, created_at, ...row } = c; list.push(await insert({ ...row, images: urls })); }
+    catch (e) { left.push(c); }
+  }
+  setQueue(left);
+}
+function drawList() {
+  const all = numbered();
+  const open = all.filter(c => c.status !== 'done').length;
+  $('#ccount').textContent = open || '';
+  $('#cinfo').textContent = online || !all.length ? 'Toca «Comentar» y luego la sección que quieres comentar. Cada comentario queda con su versión y su sección.' : 'Tus comentarios están guardados solo en este navegador. Se enviarán solos cuando haya conexión con la base de datos.';
+  const done = all.length - open;
+  $('#cdoneT').hidden = !done; $('#cdoneT').textContent = showDone ? 'Ocultar resueltos' : `Ver resueltos (${done})`;
+  const see = all.filter(c => (showDone || c.status !== 'done') && (filter === 'all' || (filter === 'like' ? isLike(c) : (c.route || '').startsWith(v + '-'))));
+  const order = Object.keys(SECS), sk = c => (isRt(c.route) ? c.route[1] : '9') + String(order.indexOf((c.route || '').split(':')[1]) + 10) + String(1e5 - c.n);
+  see.sort((a, b) => sk(a) < sk(b) ? -1 : 1); let head = '';
+  $('#clist').innerHTML = see.map(c => { const h = verName(c.route), t = h !== head ? `<li class="ch">${h}</li>` : ''; head = h; return t + `<li data-id="${c.id}" class="${c.status === 'done' ? 'done' : ''}${isLike(c) ? ' like' : ''}">
+    <i>${c.n}</i><div><button type="button" class="cpg" data-cgo="${c.id}">${esc(isRt(c.route) ? secName(c.route) : 'Página')}</button>${isLike(c) ? '<em>Elegida</em>' : ''}
+    <p>${esc(c.body).replace(/\n/g, '<br>')}</p>
+    <div class="cm"><b>${esc(c.author || 'Sin nombre')}</b><span>${new Date(c.created_at).toLocaleDateString('es-PE', { day: 'numeric', month: 'short' })} · ${isRt(c.route) ? c.route.slice(3, 5).toUpperCase() + ' · ' : ''}${c.device === 'mob' ? 'Celular' : 'Escritorio'}${c.pending ? ' · Por enviar' : ''}</span></div>
+    ${pics(c).length ? `<div class="cims">${pics(c).map(u => `<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Imagen adjunta"></a>`).join('')}</div>` : ''}
+    ${c.pending ? '' : `<label class="cdone"><input type="checkbox" data-done="${c.id}" ${c.status === 'done' ? 'checked' : ''}> Resuelto</label>`}</div></li>`; }).join('') || (all.length ? '<li class="ch0">No hay comentarios aquí todavía.</li>' : '');
+  send({ t: 'comments', list: all });
+}
+document.querySelector('.fil').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawList(); });
+$('#cdoneT').addEventListener('click', () => { showDone = !showDone; drawList(); });
+function panel(on) { $('#panel').classList.toggle('open', on); $('#cfab').setAttribute('aria-expanded', on); }
+$('#cfab').addEventListener('click', () => panel(!$('#panel').classList.contains('open')));
+$('#pClose').addEventListener('click', () => { if (draft) closeComposer(); panel(false); });
+function setCmode(on) { cmode = on; $('#cbt').classList.toggle('on', on); $('#cbt').setAttribute('aria-pressed', on); $('#cbt .lbl').textContent = on ? 'Cancelar' : 'Comentar'; send({ t: 'cmode', on, names: SECS }); }
+$('#cbt').addEventListener('click', () => { if (draft) closeComposer(); setCmode(!cmode); });
+function openComposer(m) {
+  draft = m; files = [];
+  $('#compWhere').textContent = pageName(m.route) + ' · ' + (m.device === 'mob' ? 'Celular' : 'Escritorio');
+  $('#compName').value = localStorage.getItem(NKEY) || '';
+  $('#compTx').value = ''; $('[name=kind][value=nota]').checked = true; kind(); drawThumbs();
+  $('#comp').hidden = false; panel(true);
+  setTimeout(() => $('#compTx').focus(), 60);
+}
+function kind() { const k = $('[name=kind]:checked').value; $('#compTx').placeholder = k === 'like' ? '¿Qué te gusta? (opcional)' : '¿Qué cambiarías aquí?'; $('#compTx').required = k !== 'like'; return k; }
+document.querySelector('.kind').addEventListener('change', kind);
+function closeComposer() { draft = null; files = []; $('#comp').hidden = true; setCmode(false); }
+function drawThumbs() { $('#compThumbs').innerHTML = files.map((f, i) => `<span><img src="${URL.createObjectURL(f)}" alt=""><button type="button" data-rmf="${i}" aria-label="Quitar imagen">&times;</button></span>`).join(''); }
+function addFiles(fl) { for (const f of fl) { if (!f || !f.type.startsWith('image/')) continue; if (f.size > 6 * 1024 * 1024) { alert('Cada imagen puede pesar hasta 6 MB.'); continue; } if (files.length < 6) files.push(f); } drawThumbs(); }
+$('#compAdd').addEventListener('click', () => $('#compImg').click());
+$('#compImg').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+$('#compThumbs').addEventListener('click', e => { const b = e.target.closest('[data-rmf]'); if (b) { files.splice(+b.dataset.rmf, 1); drawThumbs(); } });
+const drop = $('#drop');
+['dragover', 'dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+$('#comp').addEventListener('paste', e => { const fl = [...((e.clipboardData || {}).items || [])].filter(i => i.kind === 'file').map(i => i.getAsFile()); if (fl.length) addFiles(fl); });
+$('#compCancel').addEventListener('click', closeComposer);
+const toDataUrl = f => new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
+$('#comp').addEventListener('submit', async e => {
+  e.preventDefault(); if (!draft) return;
+  const k = kind(), body = $('#compTx').value.trim() || (k === 'like' ? 'Me quedo con esta sección.' : ''); if (!body) return;
+  const author = $('#compName').value.trim() || 'Sin nombre'; localStorage.setItem(NKEY, author);
+  const row = { author, body, route: draft.route, device: draft.device, x: Math.min(1, Math.max(0, draft.x)), y: +Math.min(1, Math.max(0, draft.y)).toFixed(4), version: draft.route.slice(0, 2) + ' ' + k };
+  const b = $('#compSend'); b.disabled = true; b.textContent = 'Enviando…';
+  try {
+    const urls = []; for (const f of files) urls.push(await upload(f));
+    list.push(await insert({ ...row, images: urls })); online = true;
+  } catch (err) {
+    const local = []; for (const f of files) local.push(await toDataUrl(f));
+    if (!setQueue([...queue(), { ...row, local, status: 'open', created_at: new Date().toISOString() }])) setQueue([...queue(), { ...row, local: [], status: 'open', created_at: new Date().toISOString() }]);
+  }
+  b.disabled = false; b.textContent = 'Enviar comentario';
+  closeComposer(); panel(true); drawList();
+});
+/* jump to a comment: switch version and device if needed, then scroll to its pin */
+$('#clist').addEventListener('click', e => {
+  const g = e.target.closest('[data-cgo]'); if (!g) return;
+  const c = numbered().find(x => x.id === g.dataset.cgo); if (!c) return;
+  const msg = { t: 'cgo', route: c.route, y: c.y, id: c.id };
+  if (!isRt(c.route)) return; if (innerWidth <= 900) panel(false);
+  d = innerWidth <= 900 ? d : c.device; take(c.route); keep = '';
+  if (shown[frame().id] === rt()) { load(); send(msg); } else { pendingGo = msg; load(); }
+});
+$('#clist').addEventListener('change', async e => {
+  const id = e.target.dataset.done; if (!id) return;
+  const status = e.target.checked ? 'done' : 'open';
+  try { const r = await fetch(`${SB}/rest/v1/ab_feedback?id=eq.${id}`, { method: 'PATCH', headers: { ...HD, 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) }); if (!r.ok) throw 0; const c = list.find(x => x.id === id); if (c) c.status = status; } catch (err) { e.target.checked = !e.target.checked; }
+  drawList();
+});
+addEventListener('message', e => {
+  const f = [fd, fm].find(x => x.contentWindow === e.source); if (!f) return;
+  const m = e.data || {};
+  if (m.t === 'route') {
+    shown[f.id] = m.route;
+    if (f !== frame()) return;
+    take(m.route); bar(); if (keep && !pendingGo) send({ t: 'sec', sec: keep }); keep = '';
+    send({ t: 'comments', list: numbered() }); if (cmode && !draft) send({ t: 'cmode', on: true, names: SECS });
+    if (pendingGo) { const g = pendingGo; pendingGo = null; setTimeout(() => send(g), 450); }
+  }
+  if (m.t === 'at' && f === frame()) { here = m.sec; bar(); }
+  if (m.t === 'cnew') openComposer(m);
+  if (m.t === 'cfocus') { panel(true); const li = document.querySelector(`#clist li[data-id="${m.id}"]`); if (li) { li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); li.classList.add('hl'); setTimeout(() => li.classList.remove('hl'), 1400); } }
+});
+ready = true; load();
+loadComments();
+setInterval(() => { if (!document.hidden && !draft) loadComments(); }, 60000);
+</script>
+</body>
+</html>
