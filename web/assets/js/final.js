@@ -2,74 +2,23 @@
 (() => {
   const D = document, live = D.documentElement.classList.contains('live');
   const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t), TAU = Math.PI * 2;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t);
 
-  /* 1. Every ridge of the fingerprint is a line. At first those same lines are the two strands and the steps of a DNA.
-     Depth: what is in front is thicker, deeper in color and covers what is behind. The fingerprint is curved, turns a little and a light crosses it */
-  const sec = $('.fh'), cv = $('.fh canvas'), L = window.AB_LINES;
-  if (live && cv && L) {
-    const cx = cv.getContext('2d'), M = L[0].length / 2, n = L.length, STEPS = 18, long = n - STEPS, ROWS = 3, SEG = long / (2 * ROWS), TONES = 24;
-    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t)), FAR = [246, 214, 201], CORAL = [255, 107, 91], NEAR = [246, 82, 66];
-    const tone = t => t < .62 ? mix(FAR, CORAL, t / .62) : mix(CORAL, NEAR, (t - .62) / .38), INK = Array.from({ length: TONES }, (_, i) => `rgb(${tone(i / (TONES - 1))})`);
-    const BALL = Array.from({ length: 8 }, (_, i) => { const c = D.createElement('canvas'), g = c.getContext('2d'), b = tone(i / 7); c.width = c.height = 64; const r = g.createRadialGradient(23, 20, 2, 32, 32, 32); r.addColorStop(0, `rgb(${mix(b, [255, 244, 238], .8)})`); r.addColorStop(.45, `rgb(${b})`); r.addColorStop(1, `rgb(${mix(b, [120, 26, 18], .3 * i / 7)})`); g.fillStyle = r; g.beginPath(); g.arc(32, 32, 31, 0, TAU); g.fill(); return c; });
-    let W, H, last = performance.now(), t0 = last, p = 0, turn = 0, raf = 0, on = true, mx = 0, my = 0, tx = 0, ty = 0;
-    const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); cx.setTransform(d, 0, 0, d, 0, 0); match(); go(); };
-    const X = new Float32Array(M), Y = new Float32Array(M), Z = new Float32Array(M);
-    /* a field of small dots, with a wave of light that leaves the center */
-    function field(now, OX, OY, thin) {
-      const G = thin ? 25 : 33, c = Math.ceil(W / G / 2), r = Math.ceil(H / G), P = [[], [], [], []];
-      for (let a = -c; a <= c; a++) for (let b = 0; b <= r; b++) {
-        const x = W / 2 + a * G - mx * 7, y = b * G - my * 7, d = Math.hypot(x - OX, (y - OY) * 1.15), v = Math.max(0, Math.sin(d * .0085 - now * .0011)) ** 6 * clamp(1.25 - d / Math.max(W, H) * 1.1);
-        P[v < .12 ? 0 : v < .4 ? 1 : v < .72 ? 2 : 3].push(x, y);
-      }
-      P.forEach((q, i) => { cx.globalAlpha = [.17, .34, .58, .85][i]; cx.fillStyle = i ? '#FF6B5B' : '#2E2E2E'; const s = [1, 1.35, 1.75, 2.2][i]; cx.beginPath(); for (let k = 0; k < q.length; k += 2) { cx.moveTo(q[k] + s, q[k + 1]); cx.arc(q[k], q[k + 1], s, 0, TAU); } cx.fill(); }); cx.globalAlpha = 1;
-    }
-    function draw(now) {
-      raf = 0; const dt = Math.min(.05, (now - last) / 1000); last = now; const to = +sec.dataset.p || 0, k3 = 1 - Math.exp(-dt * 4);
-      p += (to - p) * (1 - Math.exp(-dt * 8)); turn += dt * .3; mx += (tx - mx) * k3; my += (ty - my) * k3;
-      const thin = W < 761, m = clamp((p - .12) / .56), born = ease(clamp((now - t0) / 1700)), tilt = (thin ? .3 : .62) + mx * .05, ct = Math.cos(tilt), st = Math.sin(tilt);
-      const len = Math.hypot(W, H) * 1.12, R = Math.min(W, H) * (thin ? .21 : .19), F = Math.min(W * (thin ? .9 : .5), H * (thin ? .56 : .72)) / 1000, OX = W / 2, OY = H * (thin ? .36 : .44), waves = thin ? 1.5 : 1.75;
-      const yaw = Math.sin(now * .00045) * .2 + mx * .22, pit = my * .16, cw = Math.cos(yaw), sw = Math.sin(yaw), beam = ((now * .00022) % 1.7 - .35) * 1040 - 520, pulse = (now * .00024) % 1.5 - .2, items = [];
-      cx.clearRect(0, 0, W, H); cx.lineCap = 'round'; cx.lineJoin = 'round'; field(now, OX, OY, thin);
-      for (let i = 0; i < n; i++) {
-        const l = L[pair[i]], step = i >= long, k = step ? i - long : Math.floor(i / (2 * ROWS)), side = step ? 0 : i % 2, row = step ? 0 : Math.floor(i / 2) % ROWS, back = flip[i];
-        const at = (step ? (k + .5) / STEPS : (k + .5) / SEG), e = ease(clamp(m * 1.35 - at * .35));
-        const upto = born < 1 ? Math.floor((M - 1) * clamp(born * 1.6 - (step ? .5 : k / SEG * .5))) : M - 1; if (upto <= 1) continue;
-        for (let j = 0; j < M; j++) {
-          const v = j / (M - 1); let u, x, z;
-          if (step) { u = (k + .5) / STEPS; const a = turn + u * TAU * waves, f = R * (1 - 2 * v) * .93; x = Math.cos(a) * f; z = Math.sin(a) * f / R; }
-          else { u = (k + v) / Math.ceil(SEG); const a = turn + (u + (row - 1) * .0105) * TAU * waves + side * Math.PI; x = Math.cos(a) * R; z = Math.sin(a); }
-          const y = (u - .5) * len, s = 1 + z * .13, hx = OX + (x * ct * s - y * st), hy = OY + (x * st * s + y * ct);
-          const q = back ? M - 1 - j : j, fx = l[q * 2], fy = l[q * 2 + 1], dome = 1 - (fx * fx + fy * fy) / 270000, gx = (fx * cw + dome * 330 * sw) * (1 + dome * .06), gy = (fy + dome * 260 * pit) * (1 + dome * .06), lit = Math.exp(-(((fy - beam) / 120) ** 2));
-          X[j] = hx + (OX + gx * F - hx) * e; Y[j] = hy + (OY + gy * F - hy) * e; Z[j] = (z + 1) / 2 * (1 - e) + clamp(.2 + dome * .3 + lit * .42) * e;
-        }
-        for (let j = 0; j < upto; j++) {
-          const s = Z[j], w = ((thin ? .9 : 1.1) + s * s * (thin ? 3 : 4.6)) * (step ? .8 : 1 + .75 * Math.exp(-((((k + j / M) / SEG - pulse) / .06) ** 2))) * (1 - e) + (6.6 + s * 4) * F * e;
-          items.push([s, w, j ? (X[j - 1] + X[j]) / 2 : X[0], j ? (Y[j - 1] + Y[j]) / 2 : Y[0], X[j], Y[j], j < upto - 1 ? (X[j] + X[j + 1]) / 2 : X[upto], j < upto - 1 ? (Y[j] + Y[j + 1]) / 2 : Y[upto]]);
-        }
-        if (step && e < .98) for (const j of [0, upto]) items.push([Z[j] + .02, (thin ? 3.4 : 6.2) * (.5 + Z[j]) * (1 - e), X[j], Y[j]]);
-      }
-      items.sort((a, b) => a[0] - b[0]);
-      for (const a of items) {
-        if (a.length > 4) { cx.strokeStyle = INK[Math.round(clamp(a[0]) * (TONES - 1))]; cx.lineWidth = a[1]; cx.beginPath(); cx.moveTo(a[2], a[3]); cx.quadraticCurveTo(a[4], a[5], a[6], a[7]); cx.stroke(); }
-        else cx.drawImage(BALL[Math.round(clamp(a[0]) * 7)], a[2] - a[1], a[3] - a[1], a[1] * 2, a[1] * 2);
-      }
-      if (on) go();
-    }
-    if (matchMedia('(hover:hover) and (pointer:fine)').matches) sec.addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; });
-    /* each piece of the DNA goes to the nearest free ridge, turned the short way, so the change is calm */
-    let pair = null; const flip = new Uint8Array(n);
-    function match() {
-      const thin = W < 761, tilt = thin ? .3 : .62, ct = Math.cos(tilt), st = Math.sin(tilt), len = Math.hypot(W, H) * 1.12, F = Math.min(W * (thin ? .9 : .5), H * (thin ? .56 : .72)) / 1000, S = [], all = [];
-      for (let i = 0; i < n; i++) { const step = i >= long, u = step ? (i - long + .5) / STEPS : (Math.floor(i / (2 * ROWS)) + .5) / SEG, y = (u - .5) * len; S.push([-y * st, y * ct]); }
-      const C = L.map(l => { const m = Math.floor(M / 2) * 2; return [l[m] * F, l[m + 1] * F]; });
-      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) all.push([Math.hypot(S[i][0] - C[j][0], S[i][1] - C[j][1]), i, j]);
-      all.sort((a, b) => a[0] - b[0]); pair = new Array(n).fill(-1); const taken = new Set();
-      for (const [, i, j] of all) if (pair[i] < 0 && !taken.has(j)) { pair[i] = j; taken.add(j); const l = L[j], z = 2 * M - 2; flip[i] = i >= long ? (l[z] - l[0] > 0 ? 1 : 0) : (l[z + 1] - l[1] < 0 ? 1 : 0); }
-    }
-    const go = () => { if (!raf && on) raf = requestAnimationFrame(draw); };
-    new IntersectionObserver(e => { on = e[0].isIntersecting; last = performance.now(); go(); }).observe(cv);
-    addEventListener('scroll', go, { passive: true }); addEventListener('resize', size); size();
+  /* 1. Opening: the DNA turns (a film). The scroll fades it into the fingerprint, whose light follows the pointer */
+  const sec = $('.fh'), bg = $('.fh__bg'), film = $('.fh video'), fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (live && bg) {
+    const thin = matchMedia('(max-width:760px)'); let q = 0, lx = 0, tx = null, on = true, raf = 0, last = performance.now();
+    const src = () => { film.classList.remove('on'); film.src = thin.matches ? film.dataset.tallSrc : film.dataset.wideSrc; film.load(); film.play().catch(() => {}); };
+    film.addEventListener('playing', () => film.classList.add('on')); thin.addEventListener('change', src); src();
+    const draw = now => {
+      raf = 0; const dt = Math.min(.05, (now - last) / 1000); last = now; const p = +sec.dataset.p || 0, to = clamp((p - .2) / .45);
+      q += (to - q) * (1 - Math.exp(-dt * 7)); if (Math.abs(to - q) < .001) q = to; const aim = tx === null ? .5 + .5 * Math.sin(now * .0006) : tx; lx += (aim - lx) * (1 - Math.exp(-dt * 3));
+      bg.style.setProperty('--q', ease(clamp((q - .25) / .75)).toFixed(4)); bg.style.setProperty('--a', (1 - ease(clamp(q / .62))).toFixed(4)); bg.style.setProperty('--lx', lx.toFixed(3));
+      if (q > .7 && !film.paused) film.pause(); else if (on && q < .65 && film.paused && film.readyState) film.play().catch(() => {});
+      if (on) raf = requestAnimationFrame(draw);
+    };
+    new IntersectionObserver(e => { on = e[e.length - 1].isIntersecting; last = performance.now(); if (on) { if (!raf) raf = requestAnimationFrame(draw); } else film.pause(); }).observe(sec);
+    if (fine) sec.addEventListener('pointermove', e => { tx = e.clientX / innerWidth; });
   }
 
   /* 2. Comparisons: start with the after, drag to see the before. The page scroll never moves them */
@@ -115,7 +64,7 @@
   $$('[data-svc]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const far = !sv.contains(a); goTo(+a.dataset.svc, far ? 'instant' : ''); if (far) { const s = slides[+a.dataset.svc].querySelector('[data-exs]'); if (s) s.first(); sv.scrollIntoView(); } }));
   $$('[data-exs]').forEach(x => {
     const it = $$('[data-ex]', x), nm = $('.ex__b p b', x), kd = $('.ex__b p span', x), c = $('.cnt', x), bs = $$('[data-e]', x), z = $('[data-z]', x); let i = 0;
-    const set = j => { i = (j + it.length) % it.length; it.forEach((e, q) => { e.classList.toggle('is-on', q === i); }); nm.textContent = it[i].dataset.name; kd.textContent = it[i].dataset.kind; c.textContent = `${i + 1}/${it.length}`; z.hidden = !$('.ex__o', it[i]); };
+    const set = j => { i = (j + it.length) % it.length; it.forEach((e, q) => { e.classList.toggle('is-on', q === i); }); nm.textContent = it[i].dataset.name; kd.textContent = it[i].dataset.kind; c.textContent = `${i + 1}/${it.length}`; z.hidden = !$('.ex__o', it[i]); const w = $('.go--web', x), u = it[i].dataset; if (w) { w.hidden = !u.web; if (u.web) { w.href = u.web; $('i', w).textContent = u.of; } } };
     z.addEventListener('click', () => $('.ex__o', it[i]).click());
     x.first = () => set(0); bs.forEach(b => b.addEventListener('click', () => set(i + +b.dataset.e))); if (it.length < 2) $('.arr', x).hidden = true;
   });
@@ -144,5 +93,24 @@
   if (live && q) {
     const paint = () => { const a = clamp((innerHeight * .86 - q.getBoundingClientRect().top) / (innerHeight * .42)); w.forEach((s, i) => s.classList.toggle('on', i / w.length < a)); };
     addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true }); addEventListener('resize', paint); paint();
+  }
+
+  /* 5. The pointer is a fingerprint. It follows the arrow and leaves its mark on a click; in the opening, also along the way. A finger leaves the mark too */
+  if (live) {
+    const stamp = (x, y, size, o, t, host = D.body) => { const m = D.createElement('i'); m.className = 'fp2'; m.setAttribute('aria-hidden', 'true'); m.style.cssText = `--s:${size}px;--o:${o};--t:${t}s;transform:translate(${x}px,${y}px) rotate(${(Math.random() * 36 - 18).toFixed(0)}deg)`; m.addEventListener('animationend', () => m.remove()); host.append(m); };
+    addEventListener('click', e => { const small = e.target.closest('.bk'); if (e.detail && e.clientX && !e.target.closest('input,textarea,label')) stamp(e.clientX, e.clientY, small ? 60 : fine ? 104 : 84, small ? .45 : .7, small ? 1 : 1.6); }, true);
+    if (fine) {
+      const f = D.createElement('div'); f.className = 'fp1'; f.setAttribute('aria-hidden', 'true');
+      f.innerHTML = '<svg viewBox="0 0 34 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.200 25C2.600 12.500 7.500 3.500 17 3.500c6 0 10.300 3.400 12.200 8.600M30.400 16.500c.7 4.300.5 8.700-.5 12.900M7.600 30.500C5.700 17 8.200 7.900 17 7.900c8.300 0 10.900 8 9.700 18.600-.2 2.300-.6 4.400-1.200 6.400M11.500 34.300C8.900 22.500 9.500 12.300 17 12.300c6.300 0 7 7 6.200 15-.3 3.200-1 6.300-2 9.200M16 37.200c-3.300-9.200-4-20.500 1-20.500 4.200 0 3.300 8.500 2.200 15M17.100 21.200c.2 4.200.1 8.200.9 11.900"/></svg>'; D.body.append(f);
+      let x = -99, y = -99, X = 0, Y = 0, raf = 0, lx = 0, ly = 0;
+      const step = () => { raf = 0; X += (x - X) * .28; Y += (y - Y) * .28; f.style.transform = `translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`; if (Math.abs(x - X) + Math.abs(y - Y) > .2) raf = requestAnimationFrame(step); };
+      addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return; const t = e.target; if (x < 0) { X = e.clientX; Y = e.clientY; } x = e.clientX; y = e.clientY;
+        const off = t.closest && t.closest('input,textarea,[data-cmp],dialog'); f.classList.toggle('on', !off); f.classList.toggle('hot', !off && !!(t.closest && t.closest('a,button'))); f.classList.toggle('dk', !!(t.closest && t.closest('.tone-d,.is-dark')) !== !!(t.closest && t.closest('.btn')));
+        if (!off && t.closest && t.closest('.fh') && !t.closest('a,p') && Math.hypot(x - lx, y - ly) > 150) { lx = x; ly = y; stamp(x, y, 84, .36, 1.6, bg); }
+        if (!raf) raf = requestAnimationFrame(step);
+      }, { passive: true });
+      addEventListener('pointerdown', () => f.classList.add('dn')); addEventListener('pointerup', () => f.classList.remove('dn')); D.documentElement.addEventListener('pointerleave', () => f.classList.remove('on'));
+    }
   }
 })();
